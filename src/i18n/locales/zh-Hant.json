@@ -4907,5 +4907,12 @@
   "Flood warning source unavailable": "洪水警告數據源不可用",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Environment Agency 在英格蘭發布的現行洪水警告和預警，每 15 分鐘更新一次。不含威爾士、蘇格蘭和北愛爾蘭。官方建議請查看 GOV.UK 洪水服務。",
   "flood warning": "洪水警告",
-  "Flood Warnings (England)": "洪水警告（英格蘭）"
+  "Flood Warnings (England)": "洪水警告（英格蘭）",
+  "Cloud cover field unavailable": "雲量場不可用",
+  "Precipitation field unavailable": "降水場不可用",
+  "Total cloud cover": "總雲量",
+  "Precipitation rate": "降水強度",
+  "Share of the sky covered by cloud at any height": "任意高度被雲覆蓋的天空比例",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "正在降落的雨、雨夾雪和雪，以每小時毫米水量計",
+  "mm/h": "毫米/小時"
 }

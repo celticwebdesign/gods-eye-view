@@ -4907,5 +4907,12 @@
   "Flood warning source unavailable": "洪水警報の取得元を利用できません",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "イングランドで発令中の Environment Agency の洪水警報と注意報。15分ごとに更新。ウェールズ、スコットランド、北アイルランドは対象外です。公式の案内は GOV.UK の洪水サービスをご覧ください。",
   "flood warning": "洪水警報",
-  "Flood Warnings (England)": "洪水警報（イングランド）"
+  "Flood Warnings (England)": "洪水警報（イングランド）",
+  "Cloud cover field unavailable": "雲量フィールドを利用できません",
+  "Precipitation field unavailable": "降水フィールドを利用できません",
+  "Total cloud cover": "全雲量",
+  "Precipitation rate": "降水強度",
+  "Share of the sky covered by cloud at any height": "高さを問わず雲に覆われた空の割合",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "降っている雨・みぞれ・雪（1時間あたりの水のミリメートル）",
+  "mm/h": "mm/h"
 }

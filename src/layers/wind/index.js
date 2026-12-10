@@ -1,5 +1,10 @@
 import { createWindRendering } from './rendering.js';
-import { WIND_FIELDS } from './fields.js';
+import {
+  fieldScaleValue,
+  SCALAR_FIELD_KINDS,
+  WIND_FIELDS,
+  WIND_OVERLAYS,
+} from './fields.js';
 import {
   formatWindReading,
   windReadingResult,
@@ -120,7 +125,7 @@ export function createWindLayer({
       time: valid || t('Unavailable'),
     });
   const requestedScalar = () =>
-    ['temperature', 'pressure'].includes(overlay) ? overlay : 'none';
+    SCALAR_FIELD_KINDS.includes(overlay) ? overlay : 'none';
   let generation = 0;
   /** @type {{ invalidate: () => void } | null} the panels' handle, from init */
   let _panel = null;
@@ -228,8 +233,7 @@ export function createWindLayer({
       const modelChanged =
         ['gfs', 'ifs'].includes(params.model) && params.model !== model;
       const overlayChanged =
-        ['none', 'speed', 'temperature', 'pressure'].includes(params.overlay) &&
-        params.overlay !== overlay;
+        WIND_OVERLAYS.includes(params.overlay) && params.overlay !== overlay;
       if (typeof params.paused === 'boolean') paused = params.paused;
       const unitsChanged =
         Object.hasOwn(WIND_UNITS, params.units) && params.units !== units;
@@ -322,21 +326,24 @@ export function createWindLayer({
         speed: t('Wind speed'),
         pressure: t('Sea-level pressure'),
         temperature: t('Air temperature · 2 m'),
+        cloud: t('Total cloud cover'),
+        precipitation: t('Precipitation rate'),
       }[overlay];
-      const kind = ['temperature', 'pressure'].includes(overlay)
-        ? overlay
-        : 'speed';
+      const kind = SCALAR_FIELD_KINDS.includes(overlay) ? overlay : 'speed';
       const spec = WIND_FIELDS[kind];
       const legendUnit = kind === 'speed' ? units : spec.units;
       const legend = spec.stops.map((color, index) => {
-        const value =
-          spec.min + ((spec.max - spec.min) * index) / (spec.stops.length - 1);
-        const display = Math.round(
-          kind === 'speed' ? value * WIND_UNITS[units] : value,
-        );
+        const value = fieldScaleValue(spec, index / (spec.stops.length - 1));
+        const scaled = kind === 'speed' ? value * WIND_UNITS[units] : value;
+        // Small rain rates need their decimal (0.6 mm/h is not 1).
+        const display =
+          scaled > 0 && scaled < 10 && spec.curve === 'sqrt'
+            ? Math.round(scaled * 10) / 10
+            : Math.round(scaled);
+        const last = index === spec.stops.length - 1;
         return {
           color,
-          label: `${display}${index === spec.stops.length - 1 ? '+' : ''}`,
+          label: `${display}${last && spec.openEnded !== false ? '+' : ''}`,
         };
       });
       const speedLegendVisible =
@@ -388,13 +395,22 @@ export function createWindLayer({
               'Pause visual flow; forecast time does not advance with animation',
             ),
           },
-          ...['none', 'speed', 'pressure', 'temperature'].map((value) => ({
+          ...[
+            'none',
+            'speed',
+            'pressure',
+            'temperature',
+            'cloud',
+            'precipitation',
+          ].map((value) => ({
             id: `overlay-${value}`,
             label: {
               none: t('None'),
               speed: t('Speed'),
               pressure: t('Pressure'),
               temperature: t('Temperature'),
+              cloud: t('Cloud'),
+              precipitation: t('Rain'),
             }[value],
             active: overlay === value,
             params: { overlay: value },
@@ -403,6 +419,10 @@ export function createWindLayer({
               speed: t('How hard the surface wind is blowing'),
               pressure: t('Sea-level air pressure: broad highs and lows'),
               temperature: t('Air temperature two meters above the surface'),
+              cloud: t('Share of the sky covered by cloud at any height'),
+              precipitation: t(
+                'Rain, sleet and snow falling, as millimeters of water per hour',
+              ),
             }[value],
           })),
           ...(speedLegendVisible ||

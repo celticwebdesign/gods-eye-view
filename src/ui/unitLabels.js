@@ -7,6 +7,7 @@ const UNIT_LABELS = Object.freeze({
   'm/s': msg('m/s'),
   mph: msg('mph'),
   hPa: msg('hPa'),
+  'mm/h': msg('mm/h'),
   kt: msg('kt'),
   kts: msg('kts'),
   ft: msg('ft'),

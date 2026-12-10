@@ -482,8 +482,15 @@ const OPTION_GROUPS = Object.freeze({
       'overlay',
       'o',
       'none',
-      ['none', 'speed', 'temperature', 'pressure'],
-      { none: 'n', speed: 's', temperature: 't', pressure: 'p' },
+      ['none', 'speed', 'temperature', 'pressure', 'cloud', 'precipitation'],
+      {
+        none: 'n',
+        speed: 's',
+        temperature: 't',
+        pressure: 'p',
+        cloud: 'c',
+        precipitation: 'r',
+      },
       { absentValue: 'speed' },
     ),
     enumOption('units', 'u', 'km/h', ['km/h', 'm/s', 'mph'], {

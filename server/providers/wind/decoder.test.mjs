@@ -16,10 +16,7 @@ const require = createRequire(import.meta.url);
 const ecCodesLoadedHere = () =>
   Object.keys(require.cache).some((file) => file.includes('eccodes-wasm'));
 
-const DECODE_MODULE = new URL(
-  './decode.js',
-  import.meta.url,
-).href;
+const DECODE_MODULE = new URL('./decode.js', import.meta.url).href;
 
 /**
  * A worker that runs the provider's real serving loop over a stand-in for
@@ -87,7 +84,14 @@ function syntheticGrib({ category, number, surface, level, values }) {
     ),
   );
   const rest = Buffer.concat([
-    section(1, u16(7), u16(0), u8(2, 1, 1), u16(2026), u8(9, 14, 6, 0, 0, 0, 1)),
+    section(
+      1,
+      u16(7),
+      u16(0),
+      u8(2, 1, 1),
+      u16(2026),
+      u8(9, 14, 6, 0, 0, 0, 1),
+    ),
     section(
       3,
       u8(0),
@@ -178,7 +182,8 @@ const MESSAGES = {
 function syntheticUpstream({ log = [], corrupt = () => false } = {}) {
   const order = ['u', 'v', 'tmp', 'prmsl'];
   const offsets = [0];
-  for (const name of order) offsets.push(offsets.at(-1) + MESSAGES[name].length);
+  for (const name of order)
+    offsets.push(offsets.at(-1) + MESSAGES[name].length);
   const file = Buffer.concat(order.map((name) => MESSAGES[name]));
   const idx = [
     `1:${offsets[0]}:d=2026091406:UGRD:10 m above ground:6 hour fcst:`,
@@ -554,10 +559,7 @@ test('closing the server that mounts the wind proxy, or its bundle, stops its de
 });
 
 test('an idle decode worker does not keep the process alive', () => {
-  const decoderUrl = new URL(
-    './decoder.js',
-    import.meta.url,
-  ).href;
+  const decoderUrl = new URL('./decoder.js', import.meta.url).href;
   const script = `
     import(${JSON.stringify(decoderUrl)}).then(async ({ createWindDecoder }) => {
       const decoder = createWindDecoder({ workerUrl: new URL(${JSON.stringify(FAKE_WORKER.href)}) });

@@ -59,6 +59,8 @@ test('wind source requests optional companions and splits exact U/V/scalar byte 
   for (const [overlay, units, level, expected] of [
     ['temperature', '°C', '2 m above ground', [-5, 25]],
     ['pressure', 'hPa', 'mean sea level', [995, 1025]],
+    ['cloud', '%', 'entire atmosphere', [0, 100]],
+    ['precipitation', 'mm/h', 'surface', [0, 2.5]],
   ]) {
     const scalar = { kind: overlay, units, level };
     const variant = {

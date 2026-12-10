@@ -1,9 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  gfsObjectKey,
-  selectLatestGfsCycle,
-} from './catalog.js';
+import { gfsObjectKey, selectLatestGfsCycle } from './catalog.js';
 import {
   parseGfsIdx,
   windMessageRanges,
@@ -129,6 +126,34 @@ test('GFS overlays select exact levels from the same issue and forecast object',
       ),
     /missing TMP/,
   );
+});
+
+test('GFS cloud and rain use the instantaneous fields, not the averages after them', () => {
+  // Order as in a real pgrb2.0p25 hourly step.
+  const idx = parseGfsIdx(
+    [
+      '1:0:d=2026121006:UGRD:10 m above ground:7 hour fcst:',
+      '2:10:d=2026121006:VGRD:10 m above ground:7 hour fcst:',
+      '3:20:d=2026121006:CPRAT:surface:7 hour fcst:',
+      '4:30:d=2026121006:PRATE:surface:7 hour fcst:',
+      '5:40:d=2026121006:PRATE:surface:6-7 hour ave fcst:',
+      '6:50:d=2026121006:TCDC:850 mb:7 hour fcst:',
+      '7:60:d=2026121006:TCDC:entire atmosphere:7 hour fcst:',
+      '8:70:d=2026121006:TCDC:entire atmosphere:6-7 hour ave fcst:',
+      '9:80:d=2026121006:HGT:surface:7 hour fcst:',
+    ].join('\n'),
+  );
+  assert.deepEqual(
+    windMessageRanges(idx, { overlay: 'precipitation' }).scalar,
+    {
+      start: 30,
+      end: 39,
+    },
+  );
+  assert.deepEqual(windMessageRanges(idx, { overlay: 'cloud' }).scalar, {
+    start: 60,
+    end: 69,
+  });
 });
 
 test('GFS preserves wind when its optional temperature is missing or malformed', async () => {

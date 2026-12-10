@@ -9,6 +9,29 @@ import {
   fetchIfsWind,
 } from './ifs.js';
 import { nearestGfsStep } from './catalog.js';
+test('IFS cloud and rain read tcc and the tprate rate, not the tp accumulation', () => {
+  const entries = parseIfsIndex(
+    [
+      '{"param":"10u","_offset":0,"_length":10}',
+      '{"param":"10v","_offset":10,"_length":10}',
+      '{"param":"tprate","_offset":20,"_length":5}',
+      '{"param":"tp","_offset":25,"_length":5}',
+      '{"param":"tcc","_offset":30,"_length":8}',
+    ].join('\n'),
+  );
+  assert.deepEqual(
+    ifsWindRanges(entries, { overlay: 'precipitation' }).scalar,
+    {
+      start: 20,
+      end: 24,
+    },
+  );
+  assert.deepEqual(ifsWindRanges(entries, { overlay: 'cloud' }).scalar, {
+    start: 30,
+    end: 37,
+  });
+});
+
 test('IFS inventory selects only 10 m components and distinct index suffix', () => {
   const urls = ifsObjectUrls({ date: '20260915', hour: 6, step: 9 });
   assert.match(urls.index, /9h-oper-fc\.index$/);

@@ -1,6 +1,6 @@
 import { readWindBody } from '../../sources/windBody.js';
 import { requestWithDeadline } from '../../sources/requestDeadline.js';
-import { SCALAR_UNAVAILABLE } from './fields.js';
+import { SCALAR_UNAVAILABLE, WIND_FIELDS } from './fields.js';
 
 // Imported by src/tools: no i18n here. The texts stay English data and the
 // wind layer and layer panel show them translated.
@@ -15,7 +15,7 @@ export function createWindSource({
     async getSnapshot({ signal, model = 'gfs', overlay = 'none' } = {}) {
       if (!['gfs', 'ifs'].includes(model))
         throw new Error(msg('Unknown wind model'));
-      if (!['none', 'temperature', 'pressure'].includes(overlay))
+      if (overlay !== 'none' && !Object.hasOwn(SCALAR_UNAVAILABLE, overlay))
         throw new Error(msg('Unknown weather overlay'));
       const query = `model=${model}${overlay === 'none' ? '' : `&overlay=${overlay}`}`;
       try {
@@ -46,12 +46,8 @@ export function createWindSource({
                 : optionalUnavailable ||
                   (scalarError === undefined &&
                     scalar?.kind === overlay &&
-                    scalar.units ===
-                      (overlay === 'temperature' ? '°C' : 'hPa') &&
-                    scalar.level ===
-                      (overlay === 'temperature'
-                        ? '2 m above ground'
-                        : 'mean sea level'));
+                    scalar.units === WIND_FIELDS[overlay].units &&
+                    scalar.level === WIND_FIELDS[overlay].level);
             if (
               manifest?.model !== model ||
               (manifest.overlay ?? 'none') !== overlay ||

@@ -5237,5 +5237,12 @@
   "Flood warning source unavailable": "Джерело попереджень про повені недоступне",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Чинні в Англії попередження та сповіщення про повені від Environment Agency, оновлюються кожні 15 хвилин. Без Уельсу, Шотландії та Північної Ірландії. Офіційні рекомендації — у сервісі повеней GOV.UK.",
   "flood warning": "попередження про повінь",
-  "Flood Warnings (England)": "Попередження про повені (Англія)"
+  "Flood Warnings (England)": "Попередження про повені (Англія)",
+  "Cloud cover field unavailable": "Поле хмарності недоступне",
+  "Precipitation field unavailable": "Поле опадів недоступне",
+  "Total cloud cover": "Загальна хмарність",
+  "Precipitation rate": "Інтенсивність опадів",
+  "Share of the sky covered by cloud at any height": "Частка неба, вкрита хмарами на будь-якій висоті",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "Дощ, мокрий сніг і сніг, що випадають, у міліметрах води за годину",
+  "mm/h": "мм/год"
 }

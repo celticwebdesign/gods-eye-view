@@ -1,7 +1,11 @@
 import { fetchGfsWind } from './wind/gfs.js';
 import { fetchIfsWind } from './wind/ifs.js';
 import { createWindDecoder } from './wind/decoder.js';
-import { weatherScalarMetadata, weatherScalarError } from './wind/grid.js';
+import {
+  WEATHER_OVERLAYS,
+  weatherScalarMetadata,
+  weatherScalarError,
+} from './wind/grid.js';
 
 // Data, not UI copy: the client (src/layers/wind/index.js) marks this exact
 // English with msg() and translates it when shown, so keep the two in sync.
@@ -22,7 +26,7 @@ export function windProxy({
   // Owned here so the server that mounts this proxy stops its worker.
   const decoder = decodeImpl ? null : createWindDecoder();
   decodeImpl ??= decoder.decode;
-  // Request validation limits these maps to 2 models × 3 overlays.
+  // Request validation limits these maps to 2 models × 5 overlays.
   const caches = new Map();
   const loadings = new Map();
   const grids = new Map();
@@ -180,7 +184,7 @@ export function windProxy({
       return sendJson(res, { error: 'method_not_allowed' }, 405);
     if (!['gfs', 'ifs'].includes(model) || !Object.hasOwn(models, model))
       return sendJson(res, { error: 'unknown_model' }, 400);
-    if (!['none', 'temperature', 'pressure'].includes(overlay))
+    if (!WEATHER_OVERLAYS.includes(overlay))
       return sendJson(res, { error: 'unknown_overlay' }, 400);
     if (url.pathname.startsWith('/grid/')) {
       const id = url.pathname.slice(6).replace(/\.bin$/, '');

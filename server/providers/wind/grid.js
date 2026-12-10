@@ -113,14 +113,55 @@ function composeWindGrid({ u, v, scalar, scalarScale = 1, scalarOffset = 0 }) {
   };
 }
 
-/** Metadata for the two optional same-cycle weather fields. */
+/**
+ * The optional same-cycle weather fields. `from` maps each units string the
+ * models publish (as ecCodes reports it) to the scale and offset that give
+ * `units`: GFS gives cloud cover in %, ECMWF as a 0-1 fraction; both give
+ * precipitation as a rate in kg m⁻² s⁻¹ (= mm/s of water), shown per hour.
+ */
+export const WEATHER_SCALARS = Object.freeze({
+  temperature: Object.freeze({
+    units: '°C',
+    level: '2 m above ground',
+    from: { K: { scale: 1, offset: -273.15 } },
+    unavailable: 'Temperature field unavailable',
+  }),
+  pressure: Object.freeze({
+    units: 'hPa',
+    level: 'mean sea level',
+    from: { Pa: { scale: 0.01, offset: 0 } },
+    unavailable: 'Mean sea level pressure field unavailable',
+  }),
+  cloud: Object.freeze({
+    units: '%',
+    level: 'entire atmosphere',
+    from: {
+      '%': { scale: 1, offset: 0 },
+      '(0 - 1)': { scale: 100, offset: 0 },
+    },
+    unavailable: 'Cloud cover field unavailable',
+  }),
+  precipitation: Object.freeze({
+    units: 'mm/h',
+    level: 'surface',
+    from: { 'kg m**-2 s**-1': { scale: 3600, offset: 0 } },
+    unavailable: 'Precipitation field unavailable',
+  }),
+});
+
+/** Every overlay the provider accepts, including no field. */
+export const WEATHER_OVERLAYS = Object.freeze([
+  'none',
+  ...Object.keys(WEATHER_SCALARS),
+]);
+
+/** Metadata for the optional same-cycle weather fields. */
 export function weatherScalarMetadata(overlay = 'none') {
   if (overlay === 'none') return null;
-  if (overlay === 'temperature')
-    return { kind: overlay, units: '°C', level: '2 m above ground' };
-  if (overlay === 'pressure')
-    return { kind: overlay, units: 'hPa', level: 'mean sea level' };
-  throw new Error('Unknown weather overlay');
+  if (!Object.hasOwn(WEATHER_SCALARS, overlay))
+    throw new Error('Unknown weather overlay');
+  const { units, level } = WEATHER_SCALARS[overlay];
+  return { kind: overlay, units, level };
 }
 
 /** Reject shifted/mismatched components before sharing U's grid geometry. */
@@ -144,7 +185,10 @@ export function resampleWeatherFields({
     )
   )
     throw new Error('Mismatched weather grid geometry');
-  if (metadata && scalar.units !== (overlay === 'temperature' ? 'K' : 'Pa'))
+  const conversion = metadata
+    ? WEATHER_SCALARS[overlay].from[scalar.units]
+    : null;
+  if (metadata && !conversion)
     throw new Error('Unexpected weather scalar units');
   // Worker output and retained wind are already sampled.
   const [sampledU, sampledV, sampledScalar] = fields.map((field) =>
@@ -156,8 +200,8 @@ export function resampleWeatherFields({
     ...(metadata
       ? {
           scalar: sampledScalar,
-          scalarScale: overlay === 'pressure' ? 0.01 : 1,
-          scalarOffset: overlay === 'temperature' ? -273.15 : 0,
+          scalarScale: conversion.scale,
+          scalarOffset: conversion.offset,
         }
       : {}),
   });
@@ -178,7 +222,5 @@ export function resampleWeatherSnapshot(options) {
 
 export function weatherScalarError(overlay) {
   weatherScalarMetadata(overlay);
-  return overlay === 'temperature'
-    ? 'Temperature field unavailable'
-    : 'Mean sea level pressure field unavailable';
+  return WEATHER_SCALARS[overlay].unavailable;
 }

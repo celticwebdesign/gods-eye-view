@@ -116,8 +116,7 @@ test('weather components cannot share a grid when shifted, truncated or non-fini
 });
 
 test('optional degradation cannot hide invalid wind geometry', async () => {
-  const { resampleWeatherSnapshot } =
-    await import('./grid.js');
+  const { resampleWeatherSnapshot } = await import('./grid.js');
   const u = component(1);
   const v = component(2);
   const result = resampleWeatherSnapshot({
@@ -136,5 +135,39 @@ test('optional degradation cannot hide invalid wind geometry', async () => {
   assert.throws(
     () => resampleWeatherFields({ u, v, targetDx: 0.25 }),
     /budget/,
+  );
+});
+
+test('cloud cover and precipitation are normalized from each model to % and mm/h', () => {
+  const u = component(3);
+  const v = component(-4);
+  for (const [overlay, raw, units, expected, outUnits, level] of [
+    // GFS TCDC is a percentage; ECMWF tcc a 0-1 fraction.
+    ['cloud', 68, '%', 68, '%', 'entire atmosphere'],
+    ['cloud', 0.68, '(0 - 1)', 68, '%', 'entire atmosphere'],
+    // GFS PRATE and ECMWF tprate are kg m⁻² s⁻¹ (mm of water per second).
+    ['precipitation', 0.001, 'kg m**-2 s**-1', 3.6, 'mm/h', 'surface'],
+  ]) {
+    const result = resampleWeatherFields({
+      u,
+      v,
+      scalar: component(raw, { units }),
+      overlay,
+      targetDx: 90,
+    });
+    assert.deepEqual(result.scalar, { kind: overlay, units: outUnits, level });
+    assert.ok(result.grid.scalar.every((n) => Math.abs(n - expected) < 0.0001));
+  }
+  // An accumulation (m) or any other unit is not silently mis-scaled.
+  assert.throws(
+    () =>
+      resampleWeatherFields({
+        u,
+        v,
+        scalar: component(0.002, { units: 'm' }),
+        overlay: 'precipitation',
+        targetDx: 90,
+      }),
+    /Unexpected weather scalar units/,
   );
 });

@@ -2080,7 +2080,7 @@ Wind appears in the Weather group before Audio. The surface-weather prototype
 uses keyless NOAA GFS or ECMWF IFS forecasts on an approximately 1° display grid.
 It defaults to 10 m wind trails over the basemap. Speed shading is an explicit choice; older v2 links keep their original speed-shading meaning.
 Each weather product's Data Layers row holds its settings as labelled chip
-groups: model, field (None, Speed, Pressure, Temperature), wind units,
+groups: model, field (None, Speed, Pressure, Temperature, Cloud, Rain), wind units,
 Pause/Resume and **Read wind at map center** for wind; region, image
 treatment, cloud filter and opacity for observed products; the advisory or
 warning link for a selected storm, with JTWC's note on its warnings. Readings
@@ -2095,7 +2095,12 @@ resampling or moving its marker.
 Animation moves through a fixed forecast and leaves the forecast time unchanged.
 
 Temperature is air temperature at 2 m in °C; pressure is mean sea-level pressure
-in hPa. Temperature uses fixed −40..50°C colors; the colors do not change the 1°
+in hPa. Cloud is total cloud cover in % at any height, drawn grey-white with
+opacity rising with cover, so clear sky shows the basemap. Rain is the
+precipitation rate (rain, sleet and snow as water) in mm/h on a square-root
+0–16 mm/h scale so drizzle is visible; cells under 0.05 mm/h are transparent,
+and a dry forecast is a valid, empty field. Share links encode them as `o.c`
+and `o.r`. Temperature uses fixed −40..50°C colors; the colors do not change the 1°
 forecast or the numeric inspection values. Optional companion fields come from
 the same model run/forecast as the wind. A missing or invalid companion leaves
 usable wind visible and identifies the selected field as unavailable. The color

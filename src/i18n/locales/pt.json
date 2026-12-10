@@ -5127,5 +5127,12 @@
   "Flood warning source unavailable": "Fonte de avisos de inundação indisponível",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Avisos e alertas de inundação da Environment Agency em vigor na Inglaterra, atualizados a cada 15 minutos. Não inclui País de Gales, Escócia nem Irlanda do Norte. Para orientação oficial, use o serviço de inundações do GOV.UK.",
   "flood warning": "aviso de inundação",
-  "Flood Warnings (England)": "Avisos de inundação (Inglaterra)"
+  "Flood Warnings (England)": "Avisos de inundação (Inglaterra)",
+  "Cloud cover field unavailable": "Campo de nebulosidade indisponível",
+  "Precipitation field unavailable": "Campo de precipitação indisponível",
+  "Total cloud cover": "Nebulosidade total",
+  "Precipitation rate": "Taxa de precipitação",
+  "Share of the sky covered by cloud at any height": "Parte do céu coberta por nuvens em qualquer altura",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "Chuva, granizo miúdo e neve a cair, em milímetros de água por hora",
+  "mm/h": "mm/h"
 }

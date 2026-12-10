@@ -5127,5 +5127,12 @@
   "Flood warning source unavailable": "מקור אזהרות ההצפה אינו זמין",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "אזהרות והתרעות הצפה של Environment Agency שבתוקף באנגליה, מתעדכנות כל 15 דקות. לא כולל את ויילס, סקוטלנד וצפון אירלנד. להנחיות רשמיות, השתמשו בשירות ההצפות של GOV.UK.",
   "flood warning": "אזהרת הצפה",
-  "Flood Warnings (England)": "אזהרות הצפה (אנגליה)"
+  "Flood Warnings (England)": "אזהרות הצפה (אנגליה)",
+  "Cloud cover field unavailable": "שדה כיסוי העננים אינו זמין",
+  "Precipitation field unavailable": "שדה המשקעים אינו זמין",
+  "Total cloud cover": "כיסוי עננים כולל",
+  "Precipitation rate": "קצב משקעים",
+  "Share of the sky covered by cloud at any height": "החלק מהשמיים המכוסה בעננים בכל גובה",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "גשם, שלג מעורב בגשם ושלג יורדים, במילימטרים של מים לשעה",
+  "mm/h": "מ״מ/שעה"
 }

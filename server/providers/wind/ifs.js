@@ -82,6 +82,8 @@ export function ifsWindRanges(entries, { overlay = 'none' } = {}) {
     v: range('10v'),
     ...(overlay === 'temperature' ? { scalar: range('2t') } : {}),
     ...(overlay === 'pressure' ? { scalar: range('msl') } : {}),
+    ...(overlay === 'cloud' ? { scalar: range('tcc') } : {}),
+    ...(overlay === 'precipitation' ? { scalar: range('tprate') } : {}),
   };
 }
 

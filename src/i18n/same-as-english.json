@@ -296,6 +296,7 @@
     "km/h",
     "km²",
     "min",
+    "mm/h",
     "mph",
     "radio|NEWS",
     "radio|TALK",
@@ -559,7 +560,8 @@
     "≥ {value} MW",
     "▲ {frp} MW",
     "{n} ha",
-    "{n} km²"
+    "{n} km²",
+    "mm/h"
   ],
   "fr": [
     "1 min/s",
@@ -796,6 +798,7 @@
     "max {value} MW",
     "min",
     "mini",
+    "mm/h",
     "mph",
     "nominal",
     "satellite",
@@ -1059,6 +1062,7 @@
     "max {value} MW",
     "min",
     "mini",
+    "mm/h",
     "mph",
     "radio|TALK",
     "satellite",
@@ -1222,7 +1226,8 @@
     "≥ {value} MW",
     "▲ {frp} MW",
     "{n} ha",
-    "{n} km²"
+    "{n} km²",
+    "mm/h"
   ],
   "pt": [
     "1 min/s",
@@ -1445,7 +1450,8 @@
     "≥ {value} MW",
     "▲ {frp} MW",
     "{n} ha",
-    "{n} km²"
+    "{n} km²",
+    "mm/h"
   ],
   "ru": [
     "1900–1945",
@@ -1676,6 +1682,7 @@
     "km²",
     "min",
     "mini",
+    "mm/h",
     "mph",
     "smart layers|AUTO",
     "smart layers|Live",

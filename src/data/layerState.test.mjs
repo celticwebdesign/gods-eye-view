@@ -2469,6 +2469,17 @@ test('wind appearance shares round trip while old links retain weather defaults'
     decodeLayerStateParams(new URLSearchParams(encode(state))).options.wind,
     { model: 'ifs', overlay: 'pressure', units: 'mph', paused: true },
   );
+  for (const overlay of ['cloud', 'precipitation']) {
+    const shared = normalizeLayerState({
+      enabledLayerIds: ['wind'],
+      options: { wind: { model: 'gfs', overlay } },
+    });
+    assert.equal(
+      decodeLayerStateParams(new URLSearchParams(encode(shared))).options.wind
+        .overlay,
+      overlay,
+    );
+  }
   const defaults = createDefaultLayerState().options.wind;
   assert.deepEqual(defaults, {
     model: 'gfs',

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   WIND_FIELDS,
   createFieldRaster,
+  fieldScalePosition,
+  fieldScaleValue,
   sampleScalar,
   trailEraseAlpha,
   windTrailColor,
@@ -87,28 +89,128 @@ test('hot-loop sampling fills the supplied output without allocating a replaceme
   assert.deepEqual(result, { u: 3, v: 4 });
 });
 
-
 test('temperature uses a fixed Celsius scale with visible everyday gradients', () => {
   const spec = WIND_FIELDS.temperature;
   assert.equal(spec.units, '°C');
   assert.deepEqual(
-    spec.stops.map((_, index) => spec.min + index * (spec.max - spec.min) / (spec.stops.length - 1)),
+    spec.stops.map(
+      (_, index) =>
+        spec.min + (index * (spec.max - spec.min)) / (spec.stops.length - 1),
+    ),
     [-40, -30, -20, -10, 0, 10, 20, 30, 40, 50],
   );
   const colorAt = (temperature) => {
-    const field = { ...snapshot, scalar: { ...snapshot.scalar, values: new Float32Array(8).fill(temperature) } };
-    assert.equal(sampleScalar(field, 0, 0, 'temperature'), temperature, 'display mapping does not change measurements');
+    const field = {
+      ...snapshot,
+      scalar: {
+        ...snapshot.scalar,
+        values: new Float32Array(8).fill(temperature),
+      },
+    };
+    assert.equal(
+      sampleScalar(field, 0, 0, 'temperature'),
+      temperature,
+      'display mapping does not change measurements',
+    );
     const raster = createFieldRaster(field, 'temperature', 2, 2);
-    assert.ok(raster.rgba[3] >= 225, 'temperature color dominates the basemap rather than washing out');
+    assert.ok(
+      raster.rgba[3] >= 225,
+      'temperature color dominates the basemap rather than washing out',
+    );
     return [...raster.rgba.slice(0, 3)];
   };
   let previous = colorAt(0);
   for (const temperature of [5, 10, 15, 20, 25, 30, 35]) {
     const color = colorAt(temperature);
-    const distance = Math.hypot(...color.map((value, index) => value - previous[index]));
-    assert.ok(distance >= 30, `five-degree difference near ${temperature}°C remains visually distinct`);
+    const distance = Math.hypot(
+      ...color.map((value, index) => value - previous[index]),
+    );
+    assert.ok(
+      distance >= 30,
+      `five-degree difference near ${temperature}°C remains visually distinct`,
+    );
     previous = color;
   }
-  assert.deepEqual(colorAt(-60), colorAt(-40), 'only color saturates below the fixed scale');
-  assert.deepEqual(colorAt(60), colorAt(50), 'only color saturates above the fixed scale');
+  assert.deepEqual(
+    colorAt(-60),
+    colorAt(-40),
+    'only color saturates below the fixed scale',
+  );
+  assert.deepEqual(
+    colorAt(60),
+    colorAt(50),
+    'only color saturates above the fixed scale',
+  );
+});
+
+const fieldOf = (kind, units, values) => ({
+  grid: { nx: 4, ny: 2, lo1: 0, la1: 90, dx: 90, dy: 180 },
+  u: new Float32Array(8),
+  v: new Float32Array(8),
+  scalar: { kind, units, values: new Float32Array(values) },
+});
+
+test('cloud cover is transparent under a clear sky and most opaque under overcast', () => {
+  const raster = createFieldRaster(
+    fieldOf('cloud', '%', [0, 50, 100, 100, 0, 50, 100, 100]),
+    'cloud',
+    4,
+    2,
+  );
+  const alpha = (x) => raster.rgba[x * 4 + 3];
+  // Pixel x samples longitude -135, -45, 45, 135 (cells 2, 3, 0/1 ...);
+  // compare ordered values instead of positions.
+  const alphas = [0, 1, 2, 3].map(alpha).sort((a, b) => a - b);
+  assert.equal(alphas[0] < alphas[3], true);
+  assert.equal(
+    createFieldRaster(fieldOf('cloud', '%', Array(8).fill(0)), 'cloud', 4, 2)
+      .rgba.filter((_, i) => i % 4 === 3)
+      .every((a) => a === 0),
+    true,
+  );
+});
+
+test('precipitation hides dry cells, but a dry world is still a drawable field', () => {
+  const dry = createFieldRaster(
+    fieldOf('precipitation', 'mm/h', Array(8).fill(0)),
+    'precipitation',
+    4,
+    2,
+  );
+  assert.ok(dry, 'no rain anywhere is a valid forecast, not a missing field');
+  assert.equal(
+    dry.rgba.every((v) => v === 0),
+    true,
+  );
+  const wet = createFieldRaster(
+    fieldOf('precipitation', 'mm/h', Array(8).fill(0.3)),
+    'precipitation',
+    4,
+    2,
+  );
+  assert.ok(wet.rgba.filter((_, i) => i % 4 === 3).every((a) => a > 100));
+  // Wrong units are refused rather than drawn on the wrong scale.
+  assert.equal(
+    createFieldRaster(
+      fieldOf('precipitation', 'kg m**-2 s**-1', Array(8).fill(1)),
+      'precipitation',
+      4,
+      2,
+    ),
+    null,
+  );
+});
+
+test('the precipitation scale stretches light rain and round-trips for the legend', () => {
+  const spec = WIND_FIELDS.precipitation;
+  // Drizzle sits well above the bottom of the colour ramp.
+  assert.ok(fieldScalePosition(spec, 0.5) > 0.15);
+  assert.equal(fieldScalePosition(spec, 100), 1);
+  for (const value of [0, 0.4, 2, 9, 16])
+    assert.ok(
+      Math.abs(fieldScaleValue(spec, fieldScalePosition(spec, value)) - value) <
+        1e-9,
+    );
+  // Linear fields are unchanged.
+  assert.equal(fieldScalePosition(WIND_FIELDS.cloud, 25), 0.25);
 });

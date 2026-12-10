@@ -5237,5 +5237,12 @@
   "Flood warning source unavailable": "Источник предупреждений о наводнениях недоступен",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Действующие в Англии предупреждения и оповещения о наводнениях от Environment Agency, обновляются каждые 15 минут. Без Уэльса, Шотландии и Северной Ирландии. Официальные рекомендации — в сервисе наводнений GOV.UK.",
   "flood warning": "предупреждение о наводнении",
-  "Flood Warnings (England)": "Предупреждения о наводнениях (Англия)"
+  "Flood Warnings (England)": "Предупреждения о наводнениях (Англия)",
+  "Cloud cover field unavailable": "Поле облачности недоступно",
+  "Precipitation field unavailable": "Поле осадков недоступно",
+  "Total cloud cover": "Общая облачность",
+  "Precipitation rate": "Интенсивность осадков",
+  "Share of the sky covered by cloud at any height": "Доля неба, покрытая облаками на любой высоте",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "Выпадающие дождь, мокрый снег и снег, в миллиметрах воды в час",
+  "mm/h": "мм/ч"
 }

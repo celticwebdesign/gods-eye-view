@@ -9,7 +9,21 @@ import { gridCell, interpolateCell, sampleWind } from './model.js';
 export const SCALAR_UNAVAILABLE = Object.freeze({
   temperature: msg('Temperature field unavailable'),
   pressure: msg('Mean sea level pressure field unavailable'),
+  cloud: msg('Cloud cover field unavailable'),
+  precipitation: msg('Precipitation field unavailable'),
 });
+
+/** The forecast fields drawn from a companion message, in chip order. */
+export const SCALAR_FIELD_KINDS = Object.freeze(
+  Object.keys(SCALAR_UNAVAILABLE),
+);
+
+/** Every field choice: none, wind speed, then the companion fields. */
+export const WIND_OVERLAYS = Object.freeze([
+  'none',
+  'speed',
+  ...SCALAR_FIELD_KINDS,
+]);
 
 /** Fixed physical scales shared by imagery and the field legend. */
 export const WIND_FIELDS = Object.freeze({
@@ -23,6 +37,7 @@ export const WIND_FIELDS = Object.freeze({
   temperature: Object.freeze({
     label: '2 m air temperature', // i18n-ignore: internal field name; the shown label comes from index.js
     units: '°C',
+    level: '2 m above ground',
     min: -40,
     max: 50,
     // Fixed 10°C anchors keep model comparisons honest while making everyday
@@ -43,11 +58,57 @@ export const WIND_FIELDS = Object.freeze({
   pressure: Object.freeze({
     label: 'Mean sea-level pressure', // i18n-ignore: internal field name; the shown label comes from index.js
     units: 'hPa',
+    level: 'mean sea level',
     min: 960,
     max: 1050,
     stops: ['#705ca0', '#6985b4', '#a5c3cd', '#d8c99a', '#dbad61'],
   }),
+  cloud: Object.freeze({
+    label: 'Total cloud cover', // i18n-ignore: internal field name; the shown label comes from index.js
+    units: '%',
+    level: 'entire atmosphere',
+    min: 0,
+    max: 100,
+    // 100% is the top of the scale, not an open-ended band.
+    openEnded: false,
+    // Grey-white over a transparent clear sky (alpha rises with cover).
+    stops: ['#7d8a99', '#a9b4c0', '#d0d7de', '#eef1f4', '#ffffff'],
+  }),
+  precipitation: Object.freeze({
+    label: 'Precipitation rate', // i18n-ignore: internal field name; the shown label comes from index.js
+    units: 'mm/h',
+    level: 'surface',
+    min: 0,
+    max: 16,
+    // Square-root scale: drizzle (0.1–0.5 mm/h) must show against a range
+    // that still separates heavy showers (4–16 mm/h).
+    curve: 'sqrt',
+    // Below this rate a cell is dry and stays transparent.
+    threshold: 0.05,
+    stops: [
+      '#9fd8f5',
+      '#3f9fe0',
+      '#2c62c8',
+      '#2fa84f',
+      '#f2d43a',
+      '#f08a24',
+      '#d7263d',
+      '#a52a9b',
+    ],
+  }),
 });
+
+/** Position 0..1 of `value` on a field's colour scale. */
+export function fieldScalePosition(spec, value) {
+  const linear = clamp((value - spec.min) / (spec.max - spec.min), 0, 1);
+  return spec.curve === 'sqrt' ? Math.sqrt(linear) : linear;
+}
+
+/** The value at position 0..1 on a field's colour scale (legend labels). */
+export function fieldScaleValue(spec, position) {
+  const linear = spec.curve === 'sqrt' ? position * position : position;
+  return spec.min + (spec.max - spec.min) * linear;
+}
 
 function palette(stops) {
   const rgb = stops.map((color) =>
@@ -148,7 +209,9 @@ export function createFieldRaster(snapshot, kind, width = 360, height = 181) {
       const lon = -180 + ((x + 0.5) / width) * 360;
       const value = sampleScalar(flat, lon, lat, kind);
       if (value === null) continue;
-      const t = clamp((value - spec.min) / (spec.max - spec.min), 0, 1);
+      finiteCount++;
+      if (spec.threshold !== undefined && value < spec.threshold) continue;
+      const t = fieldScalePosition(spec, value);
       const rgb = PALETTES[kind][Math.round(t * 127)];
       const offset = (y * width + x) * 4;
       rgba[offset] = rgb[0];
@@ -159,9 +222,12 @@ export function createFieldRaster(snapshot, kind, width = 360, height = 181) {
           ? 0.22 + 0.43 * Math.sqrt(t)
           : kind === 'pressure'
             ? 0.24 + 0.3 * Math.min(1, Math.abs(value - 1013) / 40)
-            : 0.95;
+            : kind === 'cloud'
+              ? 0.85 * t
+              : kind === 'precipitation'
+                ? 0.5 + 0.45 * t
+                : 0.95;
       rgba[offset + 3] = Math.round(255 * alpha);
-      finiteCount++;
     }
   }
   return finiteCount ? { width, height, rgba } : null;

@@ -22,6 +22,7 @@ import {
   createFieldRaster,
   SCALAR_UNAVAILABLE,
   trailEraseAlpha,
+  WIND_OVERLAYS,
   windTrailColor,
 } from './fields.js';
 
@@ -31,6 +32,15 @@ const FIELD_UNAVAILABLE = Object.freeze({
   speed: msg('Wind speed field unavailable'),
   ...SCALAR_UNAVAILABLE,
 });
+
+/**
+ * Layer opacity for a field's image. Temperature, cloud and precipitation
+ * already carry their meaning in each pixel's alpha (or must not be blended
+ * twice); the softer fields are dimmed as a whole.
+ */
+function fieldBaseAlpha(overlay) {
+  return ['temperature', 'cloud', 'precipitation'].includes(overlay) ? 1 : 0.85;
+}
 
 /** English status for a scalar overlay with no drawable field. */
 export function fieldUnavailableText(overlay) {
@@ -365,7 +375,7 @@ export function createWindRendering({
           ? 1
           : Math.log(height / WIND_FIELD_FADE_LOW_METERS) /
             WIND_FIELD_LOG_RANGE;
-    const baseAlpha = overlay === 'temperature' ? 1 : 0.85;
+    const baseAlpha = fieldBaseAlpha(overlay);
     const smoothAlpha = baseAlpha * fade;
     const alpha =
       gpuActive && imageryKind === 'tileset'
@@ -414,7 +424,7 @@ export function createWindRendering({
           viewer,
           draw,
           texture,
-          overlay === 'temperature' ? 1 : 0.85,
+          fieldBaseAlpha(overlay),
           { cameraOf: findCamera, frameOf: findFrame },
         );
         imageryKind = kind;
@@ -432,7 +442,7 @@ export function createWindRendering({
       imageryKind = kind;
       // Temperature colors carry quantitative meaning; double transparency
       // blends orange heat into blue ocean and obscures useful gradients.
-      imagery.alpha = overlay === 'temperature' ? 1 : 0.85;
+      imagery.alpha = fieldBaseAlpha(overlay);
       if (gpuActive) updateImageryFade(heightOf(viewer), true);
       imageryErrorRemove = imagery.on('tileError', () => {
         imageryError = msg('Globe field image unavailable');
@@ -736,9 +746,7 @@ export function createWindRendering({
       }
     },
     setOptions(options = {}) {
-      const nextOverlay = ['none', 'speed', 'temperature', 'pressure'].includes(
-        options.overlay,
-      )
+      const nextOverlay = WIND_OVERLAYS.includes(options.overlay)
         ? options.overlay
         : overlay;
       const newPaused =

@@ -66,6 +66,14 @@ export function windMessageRanges(
     ...(overlay === 'pressure'
       ? { scalar: range('PRMSL', 'mean sea level') }
       : {}),
+    // The instantaneous fields; each step also lists an average after them.
+    // GFS analyses (f000) carry neither; the layer never asks for f000.
+    ...(overlay === 'cloud'
+      ? { scalar: range('TCDC', 'entire atmosphere') }
+      : {}),
+    ...(overlay === 'precipitation'
+      ? { scalar: range('PRATE', 'surface') }
+      : {}),
   };
 }
 

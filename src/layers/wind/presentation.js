@@ -2,6 +2,14 @@ import { formatWindSpeed, WIND_UNITS } from './inspection.js';
 import { formatNumber, formatUtcDayMonth, t } from '../../i18n/index.js';
 import { formatQuantity, unitLabel } from '../../ui/unitLabels.js';
 
+/** The display unit of each companion field's reading. */
+const SCALAR_UNITS = Object.freeze({
+  temperature: '°C',
+  pressure: 'hPa',
+  cloud: '%',
+  precipitation: 'mm/h',
+});
+
 /** Reformat a captured sample; changing units never samples the map again. */
 export function formatWindReading(reading, units) {
   if (!reading) return null;
@@ -42,11 +50,13 @@ function displayScalar(reading) {
   if (reading.scalarKind === 'speed' && Number.isFinite(reading.speed))
     return displaySpeed(reading.speed, reading.units);
   if (!Number.isFinite(reading.scalar)) return reading.scalarValue;
-  return formatQuantity(
-    reading.scalar,
-    reading.scalarKind === 'temperature' ? '°C' : 'hPa',
-    { minimumFractionDigits: 1, maximumFractionDigits: 1 },
-  );
+  const unit = SCALAR_UNITS[reading.scalarKind] ?? 'hPa';
+  // Cloud cover in whole percent; the rest to one decimal.
+  const digits = reading.scalarKind === 'cloud' ? 0 : 1;
+  return formatQuantity(reading.scalar, unit, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
 /**

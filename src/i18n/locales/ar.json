@@ -5457,5 +5457,12 @@
   "Flood warning source unavailable": "مصدر تحذيرات الفيضانات غير متاح",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "تحذيرات وتنبيهات الفيضانات السارية في إنجلترا من Environment Agency، تُحدَّث كل 15 دقيقة. لا تشمل ويلز أو اسكتلندا أو أيرلندا الشمالية. للإرشادات الرسمية، استخدم خدمة الفيضانات في GOV.UK.",
   "flood warning": "تحذير من الفيضان",
-  "Flood Warnings (England)": "تحذيرات الفيضانات (إنجلترا)"
+  "Flood Warnings (England)": "تحذيرات الفيضانات (إنجلترا)",
+  "Cloud cover field unavailable": "حقل الغطاء السحابي غير متاح",
+  "Precipitation field unavailable": "حقل الهطول غير متاح",
+  "Total cloud cover": "الغطاء السحابي الكلي",
+  "Precipitation rate": "معدل الهطول",
+  "Share of the sky covered by cloud at any height": "نسبة السماء المغطاة بالغيوم على أي ارتفاع",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "المطر والصقيع والثلج المتساقط، بالمليمترات من الماء في الساعة",
+  "mm/h": "مم/ساعة"
 }

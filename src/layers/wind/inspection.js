@@ -1,5 +1,5 @@
 import { sampleWind, windSpeed } from './model.js';
-import { sampleScalar } from './fields.js';
+import { SCALAR_FIELD_KINDS, sampleScalar, WIND_FIELDS } from './fields.js';
 import { toLonLatH } from '../../geo/ellipsoid.js';
 
 // The reading stays English: AI tools read it too. Text is marked for i18n
@@ -85,7 +85,7 @@ export function inspectWindAtCenter(
     };
   const { lon, lat } = location;
   const { speed, from } = reading;
-  const scalar = ['temperature', 'pressure'].includes(overlay)
+  const scalar = SCALAR_FIELD_KINDS.includes(overlay)
     ? sampleScalar(snapshot, lon, lat, overlay)
     : null;
   return {
@@ -107,13 +107,17 @@ export function inspectWindAtCenter(
           ? msg('Air temperature · 2 m')
           : overlay === 'pressure'
             ? msg('Sea-level pressure')
-            : null,
+            : overlay === 'cloud'
+              ? msg('Total cloud cover')
+              : overlay === 'precipitation'
+                ? msg('Precipitation rate')
+                : null,
     scalarValue:
       overlay === 'speed'
         ? formatWindSpeed(speed, units)
         : scalar == null
           ? null
-          : `${scalar.toFixed(1)} ${overlay === 'temperature' ? '°C' : 'hPa'}`,
+          : `${scalar.toFixed(1)} ${WIND_FIELDS[overlay].units}`,
     model,
     validTime,
     status,

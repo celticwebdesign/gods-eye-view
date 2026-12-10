@@ -5017,5 +5017,12 @@
   "Flood warning source unavailable": "Källan för översvämningsvarningar är inte tillgänglig",
   "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Environment Agencys översvämningsvarningar och bevakningar som gäller i England, uppdaterade var 15:e minut. Inte Wales, Skottland eller Nordirland. Officiella råd finns i GOV.UK:s översvämningstjänst.",
   "flood warning": "översvämningsvarning",
-  "Flood Warnings (England)": "Översvämningsvarningar (England)"
+  "Flood Warnings (England)": "Översvämningsvarningar (England)",
+  "Cloud cover field unavailable": "Molnighetsfältet är inte tillgängligt",
+  "Precipitation field unavailable": "Nederbördsfältet är inte tillgängligt",
+  "Total cloud cover": "Total molnighet",
+  "Precipitation rate": "Nederbördsintensitet",
+  "Share of the sky covered by cloud at any height": "Andel av himlen som täcks av moln på valfri höjd",
+  "Rain, sleet and snow falling, as millimeters of water per hour": "Fallande regn, snöblandat regn och snö, i millimeter vatten per timme",
+  "mm/h": "mm/h"
 }
