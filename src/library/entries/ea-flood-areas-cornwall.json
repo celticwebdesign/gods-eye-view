@@ -1,0 +1,37 @@
+{
+  "id": "ea-flood-areas-cornwall",
+  "kind": "dataset",
+  "family": "environment",
+  "title": "Flood warning areas, Cornwall (Environment Agency)",
+  "provider": "Environment Agency",
+  "description": "The 75 places in Cornwall where the Environment Agency issues flood warnings and flood alerts, each with its river or coast and the area it covers. Shows where warnings can be issued, not which are in force.",
+  "icon": "≋",
+  "maintainer": "github:celticwebdesign",
+  "coverage": { "countries": ["GB"], "bbox": [-5.8, 49.9, -4.1, 50.95] },
+  "source": {
+    "format": "json",
+    "url": "https://environment.data.gov.uk/flood-monitoring/id/floodAreas",
+    "query": { "county": "Cornwall", "_limit": "500" },
+    "records": "items",
+    "columns": { "lat": "lat", "lon": "long" },
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "maxBytes": 1048576,
+    "maxFeatures": 500
+  },
+  "display": {
+    "color": "#4fa3e0",
+    "label": "label",
+    "fields": ["riverOrSea", "description"]
+  },
+  "licence": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "attribution": {
+    "text": "This uses Environment Agency flood and river level data from the real-time data API (Beta)",
+    "url": "https://environment.data.gov.uk/flood-monitoring/doc/reference"
+  },
+  "status": "community",
+  "reviewed": "2026-12-10"
+}

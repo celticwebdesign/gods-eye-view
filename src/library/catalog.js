@@ -23,6 +23,7 @@ import ctStatewideImagery from './entries/ct-statewide-imagery.json' with { type
 import dakotaCountyMn from './entries/dakota-county-mn.json' with { type: 'json' };
 import dcStatewideImagery from './entries/dc-statewide-imagery.json' with { type: 'json' };
 import deStatewideImagery from './entries/de-statewide-imagery.json' with { type: 'json' };
+import eaFloodAreasCornwall from './entries/ea-flood-areas-cornwall.json' with { type: 'json' };
 import eeMaaAmetOrtofoto from './entries/ee-maa-amet-ortofoto.json' with { type: 'json' };
 import eiaPowerPlants from './entries/eia-power-plants.json' with { type: 'json' };
 import epaSuperfundSites from './entries/epa-superfund-sites.json' with { type: 'json' };
@@ -122,6 +123,7 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   dakotaCountyMn,
   dcStatewideImagery,
   deStatewideImagery,
+  eaFloodAreasCornwall,
   eeMaaAmetOrtofoto,
   eiaPowerPlants,
   epaSuperfundSites,
