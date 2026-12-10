@@ -152,6 +152,12 @@ const KINDS = Object.freeze({
     // the title.
     headline: ['lowerAltitude', 'upperAltitude', 'timesOfUse'],
   },
+  'flood-warnings': {
+    kind: msg('flood warning'),
+    icon: 'water_drop',
+    // Its severity, river and when it was raised read first.
+    headline: ['severity', 'riverOrSea', 'timeSeverityChanged'],
+  },
   'wildlife-sightings': { kind: msg('sighting'), icon: 'pets' },
   rail: {
     kind: msg('train'),

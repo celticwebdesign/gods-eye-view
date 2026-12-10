@@ -4898,5 +4898,14 @@
   "ΔN": "ΔN",
   "Markers": "マーカー",
   "Moving traffic markers": "移動する交通マーカー",
-  "Moving traffic markers colored by live flow": "ライブの交通流で色分けした移動マーカー"
+  "Moving traffic markers colored by live flow": "ライブの交通流で色分けした移動マーカー",
+  "Raised {time}": "発令 {time}",
+  "Official advice: {site}": "公式の案内: {site}",
+  "Severe flood warning": "重大洪水警報",
+  "Flood warning": "洪水警報",
+  "Flood alert": "洪水注意報",
+  "Flood warning source unavailable": "洪水警報の取得元を利用できません",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "イングランドで発令中の Environment Agency の洪水警報と注意報。15分ごとに更新。ウェールズ、スコットランド、北アイルランドは対象外です。公式の案内は GOV.UK の洪水サービスをご覧ください。",
+  "flood warning": "洪水警報",
+  "Flood Warnings (England)": "洪水警報（イングランド）"
 }

@@ -202,6 +202,13 @@ export const DATA_CREDITS = [
       ' (prohibited and restricted zones; informational only)',
   },
   {
+    key: 'ea-flood-monitoring',
+    html:
+      'Flood warnings: this uses Environment Agency flood and river level data from the ' +
+      '<a href="https://environment.data.gov.uk/flood-monitoring/doc/reference" target="_blank" rel="noopener">real-time data API (Beta)</a>' +
+      ' (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>)',
+  },
+  {
     key: 'inaturalist',
     html: 'Wildlife sightings: <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> contributors (licences per record; photos credited on each card)',
   },

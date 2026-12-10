@@ -5228,5 +5228,14 @@
   "ΔN": "ΔС",
   "Markers": "Маркеры",
   "Moving traffic markers": "Движущиеся маркеры трафика",
-  "Moving traffic markers colored by live flow": "Движущиеся маркеры трафика, окрашенные по потоку онлайн"
+  "Moving traffic markers colored by live flow": "Движущиеся маркеры трафика, окрашенные по потоку онлайн",
+  "Raised {time}": "Выдано {time}",
+  "Official advice: {site}": "Официальные рекомендации: {site}",
+  "Severe flood warning": "Серьёзное предупреждение о наводнении",
+  "Flood warning": "Предупреждение о наводнении",
+  "Flood alert": "Оповещение о возможном наводнении",
+  "Flood warning source unavailable": "Источник предупреждений о наводнениях недоступен",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Действующие в Англии предупреждения и оповещения о наводнениях от Environment Agency, обновляются каждые 15 минут. Без Уэльса, Шотландии и Северной Ирландии. Официальные рекомендации — в сервисе наводнений GOV.UK.",
+  "flood warning": "предупреждение о наводнении",
+  "Flood Warnings (England)": "Предупреждения о наводнениях (Англия)"
 }

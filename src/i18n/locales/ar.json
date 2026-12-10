@@ -5448,5 +5448,14 @@
   "ΔN": "Δش",
   "Markers": "علامات",
   "Moving traffic markers": "علامات حركة مرور متحركة",
-  "Moving traffic markers colored by live flow": "علامات حركة مرور متحركة ملوّنة حسب التدفق المباشر"
+  "Moving traffic markers colored by live flow": "علامات حركة مرور متحركة ملوّنة حسب التدفق المباشر",
+  "Raised {time}": "صدر {time}",
+  "Official advice: {site}": "الإرشادات الرسمية: {site}",
+  "Severe flood warning": "تحذير شديد من الفيضان",
+  "Flood warning": "تحذير من الفيضان",
+  "Flood alert": "تنبيه من الفيضان",
+  "Flood warning source unavailable": "مصدر تحذيرات الفيضانات غير متاح",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "تحذيرات وتنبيهات الفيضانات السارية في إنجلترا من Environment Agency، تُحدَّث كل 15 دقيقة. لا تشمل ويلز أو اسكتلندا أو أيرلندا الشمالية. للإرشادات الرسمية، استخدم خدمة الفيضانات في GOV.UK.",
+  "flood warning": "تحذير من الفيضان",
+  "Flood Warnings (England)": "تحذيرات الفيضانات (إنجلترا)"
 }

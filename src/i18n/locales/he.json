@@ -5118,5 +5118,14 @@
   "ΔN": "ΔN",
   "Markers": "סמנים",
   "Moving traffic markers": "סמני תנועה נעים",
-  "Moving traffic markers colored by live flow": "סמני תנועה נעים בצבע לפי זרימה חיה"
+  "Moving traffic markers colored by live flow": "סמני תנועה נעים בצבע לפי זרימה חיה",
+  "Raised {time}": "הונפקה {time}",
+  "Official advice: {site}": "הנחיות רשמיות: {site}",
+  "Severe flood warning": "אזהרת הצפה חמורה",
+  "Flood warning": "אזהרת הצפה",
+  "Flood alert": "התרעת הצפה",
+  "Flood warning source unavailable": "מקור אזהרות ההצפה אינו זמין",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "אזהרות והתרעות הצפה של Environment Agency שבתוקף באנגליה, מתעדכנות כל 15 דקות. לא כולל את ויילס, סקוטלנד וצפון אירלנד. להנחיות רשמיות, השתמשו בשירות ההצפות של GOV.UK.",
+  "flood warning": "אזהרת הצפה",
+  "Flood Warnings (England)": "אזהרות הצפה (אנגליה)"
 }

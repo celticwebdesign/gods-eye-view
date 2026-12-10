@@ -637,6 +637,7 @@ const MAP_SELECTS = new Set([
   'bikeshare',
   'alpr-cameras',
   'drone-airspace',
+  'flood-warnings',
   'military-installations',
 ]);
 /** How many cards Back can step through. */

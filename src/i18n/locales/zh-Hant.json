@@ -4898,5 +4898,14 @@
   "ΔN": "ΔN",
   "Markers": "標記",
   "Moving traffic markers": "移動交通標記",
-  "Moving traffic markers colored by live flow": "按實時路況著色的移動交通標記"
+  "Moving traffic markers colored by live flow": "按實時路況著色的移動交通標記",
+  "Raised {time}": "發布於 {time}",
+  "Official advice: {site}": "官方建議：{site}",
+  "Severe flood warning": "嚴重洪水警告",
+  "Flood warning": "洪水警告",
+  "Flood alert": "洪水預警",
+  "Flood warning source unavailable": "洪水警告數據源不可用",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Environment Agency 在英格蘭發布的現行洪水警告和預警，每 15 分鐘更新一次。不含威爾士、蘇格蘭和北愛爾蘭。官方建議請查看 GOV.UK 洪水服務。",
+  "flood warning": "洪水警告",
+  "Flood Warnings (England)": "洪水警告（英格蘭）"
 }

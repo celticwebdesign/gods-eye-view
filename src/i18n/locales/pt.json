@@ -5118,5 +5118,14 @@
   "ΔN": "ΔN",
   "Markers": "Marcadores",
   "Moving traffic markers": "Marcadores de tráfego em movimento",
-  "Moving traffic markers colored by live flow": "Marcadores de tráfego em movimento coloridos pelo fluxo ao vivo"
+  "Moving traffic markers colored by live flow": "Marcadores de tráfego em movimento coloridos pelo fluxo ao vivo",
+  "Raised {time}": "Emitido {time}",
+  "Official advice: {site}": "Orientação oficial: {site}",
+  "Severe flood warning": "Aviso grave de inundação",
+  "Flood warning": "Aviso de inundação",
+  "Flood alert": "Alerta de inundação",
+  "Flood warning source unavailable": "Fonte de avisos de inundação indisponível",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Avisos e alertas de inundação da Environment Agency em vigor na Inglaterra, atualizados a cada 15 minutos. Não inclui País de Gales, Escócia nem Irlanda do Norte. Para orientação oficial, use o serviço de inundações do GOV.UK.",
+  "flood warning": "aviso de inundação",
+  "Flood Warnings (England)": "Avisos de inundação (Inglaterra)"
 }

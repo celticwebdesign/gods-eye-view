@@ -19,6 +19,7 @@ const SITE_LAYERS = new Set([
   'local-datacenters',
   'local-dams',
   'drone-airspace',
+  'flood-warnings',
 ]);
 
 /**

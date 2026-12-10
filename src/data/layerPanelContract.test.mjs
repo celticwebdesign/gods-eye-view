@@ -43,7 +43,11 @@ const settle = async (frames = 4) => {
 /** Offline answers: every feed is up and empty. */
 function offlineFetch(url) {
   const text = String(url);
-  if (/\/api\/(shipwrecks|drone-airspace|fire-perimeters)/.test(text))
+  if (
+    /\/api\/(shipwrecks|drone-airspace|flood-warnings|fire-perimeters)/.test(
+      text,
+    )
+  )
     return Response.json({ rows: [], records: [], fetchedAt: Date.now() });
   if (/usgs/.test(text))
     return Response.json({ type: 'FeatureCollection', features: [] });

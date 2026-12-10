@@ -425,6 +425,23 @@ style listeners. Synthetic fixtures cover privacy, acquisition, rendering,
 selection and card placement. Deterministic operation checks run in `npm test`.
 All 11 locales are supported.
 
+## Flood Warnings (England) — Environment Agency
+
+The Events group includes **Flood Warnings (England)** (`flood-warnings`,
+share-link token `03`), off by default. `/api/flood-warnings` reads the
+Environment Agency's warnings in force every 5 minutes, then each warning's
+flood area outline (six at a time, simplified to at most 1,500 points, cached
+7 days; failures, and outlines not reached within a refresh's 45-second
+budget, are retried next poll). Warnings no longer in force are
+dropped. A failed refresh serves the last snapshot, marked stale, for at most
+2 hours. The globe draws each flood area as a ground-clamped fill and outline:
+red for a severe flood warning, orange for a flood warning, yellow for a flood
+alert, most severe on top. Selecting one shows its description, river or sea,
+county, when its severity last changed (the Agency's own clock), and a pointer
+to the GOV.UK flood service for official advice. A warning whose outline could
+not be read is still counted; it has no place on the map until the outline
+loads. England only. Voice control waits for room in the prompt budget.
+
 ## Prohibited & Restricted Airspace — FAA special-use airspace
 
 The Infrastructure group includes **Prohibited & Restricted Airspace** (`drone-airspace`,

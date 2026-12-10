@@ -5008,5 +5008,14 @@
   "ΔN": "ΔN",
   "Markers": "Markörer",
   "Moving traffic markers": "Rörliga trafikmarkörer",
-  "Moving traffic markers colored by live flow": "Rörliga trafikmarkörer färgade efter trafikflödet live"
+  "Moving traffic markers colored by live flow": "Rörliga trafikmarkörer färgade efter trafikflödet live",
+  "Raised {time}": "Utfärdad {time}",
+  "Official advice: {site}": "Officiella råd: {site}",
+  "Severe flood warning": "Allvarlig översvämningsvarning",
+  "Flood warning": "Översvämningsvarning",
+  "Flood alert": "Översvämningsbevakning",
+  "Flood warning source unavailable": "Källan för översvämningsvarningar är inte tillgänglig",
+  "Environment Agency flood warnings and alerts in force in England, updated every 15 minutes. Not Wales, Scotland or Northern Ireland. For official advice, use the GOV.UK flood service.": "Environment Agencys översvämningsvarningar och bevakningar som gäller i England, uppdaterade var 15:e minut. Inte Wales, Skottland eller Nordirland. Officiella råd finns i GOV.UK:s översvämningstjänst.",
+  "flood warning": "översvämningsvarning",
+  "Flood Warnings (England)": "Översvämningsvarningar (England)"
 }
